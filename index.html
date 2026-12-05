@@ -27,16 +27,23 @@ ul, ol { list-style: none; }
   --iron:        #1e1612;
   --steel:       #2a1e17;
   --slag:        #32261e;
-  --ash:         #a08878;
-  --silver:      #c8bfb0;
+  --ash:         #b3a393;
+  --silver:      #d4cbbd;
   --mist:        #e8e0d4;
   --cream:       #f2ece2;
   --ember:       #9e3a1f;
-  --ember-glow:  #c8612a;
+  --ember-glow:  #b44822;
   --copper:      #7a2e14;
   --gold:        #b07840;
   --gold-light:  #d4a06a;
   --sold-red:    #6e1a1a;
+
+  /* semantic tokens - text/UI colours that keep >= WCAG AA in this theme */
+  --accent-text: #e8845b;   /* rust-coloured TEXT on the page background */
+  --on-accent:   #fff8f0;   /* text sitting ON a rust (--ember) fill */
+  --field-border:#9a8979;   /* form-field outline (needs 3:1) */
+  --nav-bg:      rgba(16, 12, 10, 0.96);
+  --focus-ring:  #f2b880;
 
   --font-display: 'Playfair Display', Georgia, serif;
   --font-ui:      'Barlow Condensed', sans-serif;
@@ -56,16 +63,21 @@ body.light-mode {
   --iron:        #ede4d8;
   --steel:       #ddd4c4;
   --slag:        #c8baa8;
-  --ash:         #7a6a58;
-  --silver:      #4a3c30;
+  --ash:         #5e4f3e;
+  --silver:      #3f3226;
   --mist:        #2a1e14;
   --cream:       #1a0e08;
   --ember:       #9e3a1f;
-  --ember-glow:  #c8612a;
+  --ember-glow:  #7f2d16;
   --copper:      #7a2e14;
   --gold:        #8a5e20;
-  --gold-light:  #a07030;
+  --gold-light:  #7a5018;
   --sold-red:    #7a1a1a;
+  --accent-text: #8f3219;
+  --on-accent:   #fff8f0;
+  --field-border:#7a6a58;
+  --nav-bg:      rgba(245, 239, 230, 0.97);
+  --focus-ring:  #6b2410;
 }
 
 body.light-mode #nav {
@@ -134,14 +146,14 @@ body.light-mode footer {
 body.light-mode .search-input,
 body.light-mode .filter-select {
   background: #fff9f3;
-  border-color: var(--steel);
+  border-color: var(--field-border);
 }
 
 body.light-mode .form-group input,
 body.light-mode .form-group select,
 body.light-mode .form-group textarea {
   background: #fff9f3;
-  border-color: var(--steel);
+  border-color: var(--field-border);
 }
 
 body.light-mode .about-quote-card,
@@ -154,7 +166,7 @@ body.light-mode .divider {
   background: linear-gradient(to right, transparent, var(--steel), transparent);
 }
 
-body.light-mode #shop-hero {
+body.light-mode .page-hero {
   background: #ede4d8;
   border-bottom-color: var(--steel);
 }
@@ -194,7 +206,7 @@ body.light-mode ::-webkit-scrollbar-thumb { background: var(--slag); }
 
 .theme-toggle:hover {
   border-color: var(--ember);
-  color: var(--ember);
+  color: var(--accent-text);
   transform: rotate(20deg);
 }
 
@@ -260,7 +272,7 @@ h4 { font-size: 1.25rem; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-size: 0.82rem;
-  color: var(--ember);
+  color: var(--accent-text);
 }
 
 /* ===== LAYOUT ===== */
@@ -287,7 +299,7 @@ section { padding: 96px 0; }
 }
 
 #nav.scrolled {
-  background: rgba(14, 14, 15, 0.96);
+  background: var(--nav-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--steel);
 }
@@ -311,7 +323,7 @@ section { padding: 96px 0; }
   line-height: 1.1;
 }
 
-.nav-logo span { color: var(--ember); }
+.nav-logo span { color: var(--accent-text); }
 
 .nav-links {
   display: flex;
@@ -325,7 +337,7 @@ section { padding: 96px 0; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 0.78rem;
-  color: #d0c8bc;
+  color: var(--silver);
   transition: color var(--transition);
   position: relative;
 }
@@ -352,7 +364,7 @@ section { padding: 96px 0; }
   font-size: 0.82rem;
   padding: 9px 20px;
   background: var(--ember);
-  color: var(--cream);
+  color: var(--on-accent);
   border: none;
   border-radius: var(--radius);
   cursor: pointer;
@@ -365,6 +377,8 @@ section { padding: 96px 0; }
 }
 
 .nav-mobile-toggle {
+  background: none;
+  border: 0;
   display: none;
   flex-direction: column;
   gap: 5px;
@@ -399,7 +413,7 @@ section { padding: 96px 0; }
 
 .btn-primary {
   background: var(--ember);
-  color: var(--cream);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
@@ -422,11 +436,11 @@ section { padding: 96px 0; }
 
 .btn-ghost {
   background: transparent;
-  color: #d0c8bc;
+  color: var(--silver);
   padding: 8px 0;
 }
 
-.btn-ghost:hover { color: var(--ember); }
+.btn-ghost:hover { color: var(--accent-text); }
 
 /* ===== HERO ===== */
 #hero {
@@ -512,7 +526,7 @@ section { padding: 96px 0; }
 
 .hero-subtitle {
   font-size: 1.2rem;
-  color: #d0c8bc;
+  color: var(--silver);
   margin-bottom: 40px;
   line-height: 1.7;
 }
@@ -536,7 +550,7 @@ section { padding: 96px 0; }
   font-family: var(--font-ui);
   font-size: 2.2rem;
   font-weight: 700;
-  color: var(--ember);
+  color: var(--accent-text);
   line-height: 1;
 }
 
@@ -546,7 +560,7 @@ section { padding: 96px 0; }
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a0a0b2;
+  color: var(--ash);
   margin-top: 4px;
 }
 
@@ -655,7 +669,7 @@ section { padding: 96px 0; }
 
 .craft-card-desc {
   font-size: 1rem;
-  color: #d0c8bc;
+  color: var(--silver);
   margin-bottom: 16px;
   line-height: 1.5;
 }
@@ -669,7 +683,7 @@ section { padding: 96px 0; }
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ember);
+  color: var(--accent-text);
   transition: gap var(--transition);
 }
 
@@ -700,7 +714,7 @@ section { padding: 96px 0; }
   box-shadow: var(--shadow-deep);
 }
 
-.product-card.sold { opacity: 0.65; }
+.product-card.sold .product-img-placeholder { opacity: 0.5; filter: grayscale(0.7); }
 
 .product-img-wrap {
   position: relative;
@@ -738,9 +752,9 @@ section { padding: 96px 0; }
   border-radius: 2px;
 }
 
-.badge-new { background: var(--ember); color: var(--cream); }
-.badge-sold { background: var(--sold-red); color: #ffc4c4; }
-.badge-freight { background: var(--steel); color: #d0c8bc; }
+.badge-new { background: var(--ember); color: var(--on-accent); }
+.badge-sold { background: var(--sold-red); color: var(--on-accent); }
+.badge-freight { background: var(--steel); color: var(--silver); }
 
 .product-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
 
@@ -757,7 +771,7 @@ section { padding: 96px 0; }
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ember);
+  color: var(--accent-text);
 }
 
 .product-condition {
@@ -766,7 +780,7 @@ section { padding: 96px 0; }
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #a0a0b2;
+  color: var(--ash);
 }
 
 .product-title {
@@ -780,13 +794,13 @@ section { padding: 96px 0; }
 
 .product-maker {
   font-size: 0.92rem;
-  color: #a0a0b2;
+  color: var(--ash);
   margin-bottom: 4px;
 }
 
 .product-era {
   font-size: 0.92rem;
-  color: #a0a0b2;
+  color: var(--ash);
 }
 
 .product-footer {
@@ -806,7 +820,7 @@ section { padding: 96px 0; }
 }
 
 .product-price.sold-price {
-  color: #a0a0b2;
+  color: var(--ash);
   text-decoration: line-through;
 }
 
@@ -828,7 +842,7 @@ section { padding: 96px 0; }
 .product-cta:hover:not(:disabled) {
   background: var(--ember);
   border-color: var(--ember);
-  color: var(--cream);
+  color: var(--on-accent);
 }
 
 .product-cta:disabled {
@@ -837,7 +851,7 @@ section { padding: 96px 0; }
 }
 
 /* ===== SHOP PAGE ===== */
-#shop-hero {
+.page-hero {
   padding-top: calc(var(--nav-h) + 56px);
   padding-bottom: 56px;
   background: var(--iron);
@@ -864,14 +878,14 @@ section { padding: 96px 0; }
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  color: #a0a0b2;
+  color: var(--ash);
   pointer-events: none;
 }
 
 .search-input {
   width: 100%;
   background: var(--steel);
-  border: 1px solid var(--slag);
+  border: 1px solid var(--field-border);
   color: var(--mist);
   padding: 11px 14px 11px 42px;
   border-radius: var(--radius);
@@ -880,15 +894,15 @@ section { padding: 96px 0; }
 }
 
 .search-input:focus {
-  outline: none;
-  border-color: var(--ember);
+  
+  border-color: var(--accent-text);
 }
 
-.search-input::placeholder { color: #a0a0b2; }
+.search-input::placeholder { color: var(--ash); }
 
 .filter-select {
   background: var(--steel);
-  border: 1px solid var(--slag);
+  border: 1px solid var(--field-border);
   color: var(--mist);
   padding: 11px 16px;
   border-radius: var(--radius);
@@ -905,10 +919,11 @@ section { padding: 96px 0; }
   padding-right: 36px;
 }
 
-.filter-select:focus { outline: none; border-color: var(--ember); }
+.filter-select:focus {  border-color: var(--accent-text); }
 
 .craft-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   border-bottom: 1px solid var(--steel);
   margin-bottom: 40px;
@@ -923,7 +938,7 @@ section { padding: 96px 0; }
   padding: 12px 24px;
   background: transparent;
   border: none;
-  color: #a0a0b2;
+  color: var(--ash);
   cursor: pointer;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
@@ -931,7 +946,7 @@ section { padding: 96px 0; }
 }
 
 .craft-tab:hover { color: var(--mist); }
-.craft-tab.active { color: var(--ember); border-bottom-color: var(--ember); }
+.craft-tab.active { color: var(--accent-text); border-bottom-color: var(--ember); }
 
 .tool-type-pills {
   display: flex;
@@ -950,20 +965,20 @@ section { padding: 96px 0; }
   border-radius: 100px;
   border: 1px solid var(--slag);
   background: transparent;
-  color: #d0c8bc;
+  color: var(--silver);
   cursor: pointer;
   transition: all var(--transition);
 }
 
-.pill:hover { border-color: var(--ember); color: var(--ember); }
-.pill.active { background: var(--ember); border-color: var(--ember); color: var(--cream); }
+.pill:hover { border-color: var(--ember); color: var(--accent-text); }
+.pill.active { background: var(--ember); border-color: var(--ember); color: var(--on-accent); }
 
 .results-count {
   font-family: var(--font-ui);
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #a0a0b2;
+  color: var(--ash);
   margin-bottom: 24px;
 }
 
@@ -1009,7 +1024,7 @@ section { padding: 96px 0; }
 .modal-close {
   background: var(--steel);
   border: none;
-  color: #d0c8bc;
+  color: var(--silver);
   width: 36px; height: 36px;
   border-radius: 50%;
   cursor: pointer;
@@ -1077,7 +1092,7 @@ section { padding: 96px 0; }
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ember);
+  color: var(--accent-text);
   margin-bottom: 6px;
 }
 
@@ -1092,7 +1107,7 @@ section { padding: 96px 0; }
 
 .modal-maker {
   font-size: 1.05rem;
-  color: #d0c8bc;
+  color: var(--silver);
   margin-bottom: 20px;
 }
 
@@ -1117,7 +1132,7 @@ section { padding: 96px 0; }
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #a0a0b2;
+  color: var(--ash);
   margin-bottom: 8px;
 }
 
@@ -1162,18 +1177,18 @@ section { padding: 96px 0; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #a0a0b2;
+  color: var(--ash);
   margin-bottom: 2px;
 }
 
 .spec-value {
   font-size: 1rem;
-  color: #d8d0c4;
+  color: var(--mist);
 }
 
 .modal-provenance {
   font-size: 1rem;
-  color: #d0c8bc;
+  color: var(--silver);
   line-height: 1.65;
   padding: 14px 16px;
   background: var(--steel);
@@ -1192,7 +1207,7 @@ section { padding: 96px 0; }
 
 .shipping-note {
   font-size: 0.95rem;
-  color: #a0a0b2;
+  color: var(--ash);
   margin-top: 12px;
   display: flex;
   align-items: center;
@@ -1208,7 +1223,7 @@ section { padding: 96px 0; }
 
 .inquiry-section.open { display: block; }
 
-.inquiry-section h4 {
+.inquiry-section h3 {
   font-family: var(--font-display);
   font-size: 1.1rem;
   color: var(--cream);
@@ -1231,14 +1246,14 @@ section { padding: 96px 0; }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a0a0b2;
+  color: var(--ash);
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
   background: var(--steel);
-  border: 1px solid var(--slag);
+  border: 1px solid var(--field-border);
   color: var(--mist);
   padding: 11px 14px;
   border-radius: var(--radius);
@@ -1247,13 +1262,13 @@ section { padding: 96px 0; }
 }
 
 .form-group input::placeholder,
-.form-group textarea::placeholder { color: #a0a0b2; }
+.form-group textarea::placeholder { color: var(--ash); }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  outline: none;
-  border-color: var(--ember);
+  
+  border-color: var(--accent-text);
 }
 
 .form-group textarea { resize: vertical; min-height: 80px; }
@@ -1269,7 +1284,7 @@ section { padding: 96px 0; }
 
 .form-legal {
   font-size: 0.75rem;
-  color: #a0a0b2;
+  color: var(--ash);
   max-width: 340px;
 }
 
@@ -1286,7 +1301,7 @@ section { padding: 96px 0; }
 }
 
 .about-text p {
-  color: #d0c8bc;
+  color: var(--silver);
   margin-bottom: 20px;
   font-size: 1.1rem;
   line-height: 1.75;
@@ -1317,7 +1332,7 @@ section { padding: 96px 0; }
   margin-top: 2px;
 }
 
-.about-value-text h4 {
+.about-value-text h3 {
   font-family: var(--font-ui);
   font-size: 0.8rem;
   font-weight: 700;
@@ -1329,7 +1344,7 @@ section { padding: 96px 0; }
 
 .about-value-text p {
   font-size: 1rem;
-  color: #a0a0b2;
+  color: var(--ash);
   margin: 0;
   line-height: 1.5;
 }
@@ -1372,7 +1387,7 @@ section { padding: 96px 0; }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a0a0b2;
+  color: var(--ash);
 }
 
 /* ===== CONDITION LEGEND ===== */
@@ -1419,7 +1434,7 @@ section { padding: 96px 0; }
 
 .condition-desc {
   font-size: 0.95rem;
-  color: #a0a0b2;
+  color: var(--ash);
   line-height: 1.55;
 }
 
@@ -1470,7 +1485,7 @@ section { padding: 96px 0; }
 .sold-thumb-price {
   font-family: var(--font-ui);
   font-size: 0.95rem;
-  color: #a0a0b2;
+  color: var(--ash);
   text-decoration: line-through;
 }
 
@@ -1495,7 +1510,7 @@ section { padding: 96px 0; }
 .contact-info { }
 
 .contact-info p {
-  color: #d0c8bc;
+  color: var(--silver);
   font-size: 1.1rem;
   line-height: 1.75;
   margin-bottom: 32px;
@@ -1525,7 +1540,7 @@ section { padding: 96px 0; }
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #a0a0b2;
+  color: var(--ash);
   margin-bottom: 3px;
 }
 
@@ -1568,19 +1583,19 @@ footer {
 
 .footer-brand p {
   font-size: 1rem;
-  color: #a0a0b2;
+  color: var(--ash);
   line-height: 1.65;
   margin-top: 14px;
   max-width: 240px;
 }
 
-.footer-col h5 {
+.footer-col .footer-heading {
   font-family: var(--font-ui);
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #d0c8bc;
+  color: var(--silver);
   margin-bottom: 16px;
 }
 
@@ -1588,11 +1603,11 @@ footer {
 
 .footer-col ul li a {
   font-size: 1rem;
-  color: #a0a0b2;
+  color: var(--ash);
   transition: color var(--transition);
 }
 
-.footer-col ul li a:hover { color: var(--ember); }
+.footer-col ul li a:hover { color: var(--accent-text); }
 
 .footer-bottom {
   border-top: 1px solid var(--steel);
@@ -1606,7 +1621,7 @@ footer {
 
 .footer-bottom p {
   font-size: 0.92rem;
-  color: #a0a0b2;
+  color: var(--ash);
 }
 
 /* ===== PAGE TRANSITIONS ===== */
@@ -1696,7 +1711,7 @@ footer {
     flex-direction: column;
     position: fixed;
     top: var(--nav-h); left: 0; right: 0;
-    background: rgba(14,14,15,0.98);
+    background: var(--nav-bg);
     backdrop-filter: blur(16px);
     padding: 24px 32px;
     gap: 24px;
@@ -1718,33 +1733,85 @@ footer {
   .product-grid { grid-template-columns: 1fr; }
 }
 
-  </style>
+  
+/* ===== ALWAYS-DARK SURFACES: keep light text in both themes ===== */
+.craft-card, .sold-thumb {
+  --cream: #f5efe6; --mist: #ebe3d6; --silver: #e0d7c9; --ash: #d2c7b7; --accent-text: #f29a74;
+}
+.sold-thumb-info { background: rgba(14, 9, 6, 0.92); padding-top: 10px; }
+
+/* ===== ACCESSIBILITY ===== */
+/* long words (e-mail addresses) must wrap instead of forcing sideways scroll on small phones */
+.contact-info, .contact-detail > div, .footer-col, .footer-brand { min-width: 0; }
+.contact-detail-value, .footer-col a { overflow-wrap: anywhere; }
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 10001;
+  background: var(--cream); color: var(--forge);
+  padding: 12px 20px; border-radius: var(--radius);
+  font-family: var(--font-ui); font-weight: 700; font-size: 0.95rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.skip-link:focus { top: 16px; }
+:focus-visible { outline: 3px solid var(--focus-ring) !important; outline-offset: 3px; }
+main:focus, main:focus-visible { outline: none !important; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+[aria-invalid="true"] { border-color: var(--accent-text) !important; }
+
+/* modal: hidden contents must not be keyboard-focusable */
+.modal-overlay { visibility: hidden; transition: opacity var(--transition), visibility 0s linear 0.28s; }
+.modal-overlay.open { visibility: visible; transition: opacity var(--transition), visibility 0s; }
+
+/* pause control for the looping hero animation (WCAG 2.2.2) */
+.motion-toggle {
+  position: absolute; right: 0; bottom: -12px;
+  background: transparent; color: var(--silver);
+  border: 1px solid var(--field-border); border-radius: var(--radius);
+  padding: 6px 14px; cursor: pointer;
+  font-family: var(--font-ui); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.motion-toggle:hover { border-color: var(--accent-text); color: var(--cream); }
+body.motion-paused .hero-anvil-graphic * { animation: none !important; }
+body.motion-paused .hero-anvil-graphic [class*="spark"] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
 </head>
 <body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ===== NAV ===== -->
   <nav id="nav" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
-      <a class="nav-logo" href="#" data-nav="home">
+      <a class="nav-logo" href="#home" data-nav="home">
         Johnsen Family<br /><span>Antiques</span>
       </a>
       <div class="nav-links" id="nav-links">
-        <a class="nav-link" href="#" data-nav="home" data-page="home">Home</a>
-        <a class="nav-link" href="#" data-nav="shop" data-page="shop">Shop</a>
-        <a class="nav-link" href="#" data-nav="sold" data-page="sold">Sold Gallery</a>
-        <a class="nav-link" href="#" data-nav="about" data-page="about">About</a>
-        <a class="nav-link" href="#" data-nav="contact" data-page="contact">Contact</a>
+        <a class="nav-link" href="#home" data-nav="home" data-page="home">Home</a>
+        <a class="nav-link" href="#shop" data-nav="shop" data-page="shop">Shop</a>
+        <a class="nav-link" href="#sold" data-nav="sold" data-page="sold">Sold Gallery</a>
+        <a class="nav-link" href="#about" data-nav="about" data-page="about">About</a>
+        <a class="nav-link" href="#contact" data-nav="contact" data-page="contact">Contact</a>
       </div>
       <button class="nav-cta" data-nav="shop" aria-label="Browse all tools">Browse Tools</button>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
-        <span class="theme-icon" id="theme-icon">&#9728;</span>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Light mode" aria-pressed="false" title="Switch to light mode">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">&#9728;</span>
       </button>
-      <div class="nav-mobile-toggle" id="nav-toggle" aria-label="Toggle menu" role="button" tabindex="0">
+      <button type="button" class="nav-mobile-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </nav>
 
+  <main id="main-content" tabindex="-1">
   <!-- ===== PAGES ===== -->
 
   <!-- HOME PAGE -->
@@ -1787,8 +1854,8 @@ footer {
             </div>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <svg class="hero-anvil-graphic" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="hero-visual">
+          <svg class="hero-anvil-graphic" aria-hidden="true" focusable="false" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg">
             <!-- Anvil silhouette graphic -->
             <defs>
               <linearGradient id="anvilGrad" x1="0" y1="0" x2="1" y2="1">
@@ -1866,6 +1933,7 @@ footer {
             <circle class="spark2" cx="350" cy="92" r="1" fill="#f2ece2"/>
             <circle class="spark3" cx="342" cy="82" r="0.8" fill="#f2ece2"/>
           </svg>
+          <button type="button" class="motion-toggle" id="motion-toggle" data-motion-toggle>Pause animation</button>
         </div>
       </div>
     </section>
@@ -1987,20 +2055,20 @@ footer {
 
   <!-- SHOP PAGE -->
   <div id="page-shop" class="page">
-    <div id="shop-hero">
+    <div class="page-hero">
       <div class="container">
         <div class="label" style="margin-bottom:8px">The Collection</div>
         <h1 style="color:var(--cream);margin-bottom:6px;font-size:clamp(2rem,4vw,3rem)">Shop All Tools</h1>
-        <p style="color:#a89888;font-size:.9rem">Antique blacksmithing and tinsmithing tools, sourced from estates across America.</p>
+        <p style="color:var(--ash);font-size:.9rem">Antique blacksmithing and tinsmithing tools, sourced from estates across America.</p>
       </div>
     </div>
     <section style="padding:48px 0 96px">
       <div class="container">
         <!-- Craft Tabs -->
-        <div class="craft-tabs" role="tablist" aria-label="Filter by craft">
-          <button class="craft-tab active" role="tab" data-craft="all">All Crafts</button>
-          <button class="craft-tab" role="tab" data-craft="blacksmithing">Blacksmithing</button>
-          <button class="craft-tab" role="tab" data-craft="tinsmithing">Tinsmithing</button>
+        <div class="craft-tabs" role="group" aria-label="Filter by craft">
+          <button class="craft-tab active" aria-pressed="true" data-craft="all">All Crafts</button>
+          <button class="craft-tab" aria-pressed="false" data-craft="blacksmithing">Blacksmithing</button>
+          <button class="craft-tab" aria-pressed="false" data-craft="tinsmithing">Tinsmithing</button>
         </div>
 
         <!-- Tool Type Pills -->
@@ -2038,6 +2106,7 @@ footer {
         </div>
 
         <div class="results-count" id="results-count" aria-live="polite"></div>
+        <h2 class="visually-hidden">Tool listings</h2>
         <div class="product-grid" id="shop-grid" aria-label="Product listing">
           <!-- Populated by JS -->
         </div>
@@ -2047,11 +2116,11 @@ footer {
 
   <!-- SOLD GALLERY PAGE -->
   <div id="page-sold" class="page">
-    <div id="shop-hero">
+    <div class="page-hero">
       <div class="container">
         <div class="label" style="margin-bottom:8px">Archive</div>
         <h1 style="color:var(--cream);margin-bottom:6px;font-size:clamp(2rem,4vw,3rem)">Sold Gallery</h1>
-        <p style="color:#a89888;font-size:.9rem">Tools that have found new homes. A record of pieces rehomed to craftspeople and collectors.</p>
+        <p style="color:var(--ash);font-size:.9rem">Tools that have found new homes. A record of pieces rehomed to craftspeople and collectors.</p>
       </div>
     </div>
     <section id="sold-gallery">
@@ -2065,7 +2134,7 @@ footer {
 
   <!-- ABOUT PAGE -->
   <div id="page-about" class="page">
-    <div id="shop-hero">
+    <div class="page-hero">
       <div class="container">
         <div class="label" style="margin-bottom:8px">Our Story</div>
         <h1 style="color:var(--cream);margin-bottom:6px;font-size:clamp(2rem,4vw,3rem)">About Us</h1>
@@ -2084,21 +2153,21 @@ footer {
               <div class="about-value">
                 <div class="about-value-icon" aria-hidden="true">🔍</div>
                 <div class="about-value-text">
-                  <h4>Honest Documentation</h4>
+                  <h3>Honest Documentation</h3>
                   <p>We photograph and describe every flaw. No surprises when your package arrives.</p>
                 </div>
               </div>
               <div class="about-value">
                 <div class="about-value-icon" aria-hidden="true">🏛️</div>
                 <div class="about-value-text">
-                  <h4>Provenance Matters</h4>
+                  <h3>Provenance Matters</h3>
                   <p>Wherever possible we trace and record where a tool came from and who used it.</p>
                 </div>
               </div>
               <div class="about-value">
                 <div class="about-value-icon" aria-hidden="true">📦</div>
                 <div class="about-value-text">
-                  <h4>Packed with Care</h4>
+                  <h3>Packed with Care</h3>
                   <p>Tools that survived 100+ years deserve to arrive safely. We pack everything properly.</p>
                 </div>
               </div>
@@ -2114,11 +2183,11 @@ footer {
             <div style="background:var(--iron);border:1px solid var(--steel);border-radius:var(--radius-lg);padding:28px;margin-top:16px">
               <div class="label" style="margin-bottom:16px">Shipping & Purchasing</div>
               <ul style="display:flex;flex-direction:column;gap:10px">
-                <li style="font-size:.85rem;color:#d8d0c4;display:flex;gap:10px"><span>🇺🇸</span><span>US shipping only. Rates quoted per order.</span></li>
-                <li style="font-size:.85rem;color:#d8d0c4;display:flex;gap:10px"><span>📧</span><span>Invoice-based purchasing — no payment processed online.</span></li>
-                <li style="font-size:.85rem;color:#d8d0c4;display:flex;gap:10px"><span>⏱️</span><span>Items held 48 hours after invoice is sent.</span></li>
-                <li style="font-size:.85rem;color:#d8d0c4;display:flex;gap:10px"><span>⚠️</span><span>Oversized / heavy items (200+ lbs) require freight quote.</span></li>
-                <li style="font-size:.85rem;color:#d8d0c4;display:flex;gap:10px"><span>💰</span><span>Flat 8.5% sales tax applied to all domestic orders.</span></li>
+                <li style="font-size:.85rem;color:var(--silver);display:flex;gap:10px"><span>🇺🇸</span><span>US shipping only. Rates quoted per order.</span></li>
+                <li style="font-size:.85rem;color:var(--silver);display:flex;gap:10px"><span>📧</span><span>Invoice-based purchasing — no payment processed online.</span></li>
+                <li style="font-size:.85rem;color:var(--silver);display:flex;gap:10px"><span>⏱️</span><span>Items held 48 hours after invoice is sent.</span></li>
+                <li style="font-size:.85rem;color:var(--silver);display:flex;gap:10px"><span>⚠️</span><span>Oversized / heavy items (200+ lbs) require freight quote.</span></li>
+                <li style="font-size:.85rem;color:var(--silver);display:flex;gap:10px"><span>💰</span><span>Flat 8.5% sales tax applied to all domestic orders.</span></li>
               </ul>
             </div>
           </div>
@@ -2129,11 +2198,11 @@ footer {
 
   <!-- CONTACT PAGE -->
   <div id="page-contact" class="page">
-    <div id="shop-hero">
+    <div class="page-hero">
       <div class="container">
         <div class="label" style="margin-bottom:8px">Get in Touch</div>
         <h1 style="color:var(--cream);margin-bottom:6px;font-size:clamp(2rem,4vw,3rem)">Contact Us</h1>
-        <p style="color:#a89888;font-size:.9rem">Questions, freight quotes, bulk inquiries — we're happy to hear from you.</p>
+        <p style="color:var(--ash);font-size:.9rem">Questions, freight quotes, bulk inquiries — we're happy to hear from you.</p>
       </div>
     </div>
     <section id="contact">
@@ -2148,7 +2217,7 @@ footer {
               <div class="contact-detail-icon" aria-hidden="true">📧</div>
               <div>
                 <div class="contact-detail-label">Email</div>
-                <div class="contact-detail-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="96fff8f0f9d6fcf9fef8e5f3f8f0f7fbfffaeff7f8e2ffe7e3f3e5b8f5f9fb">[email&#160;protected]</a></div>
+                <div class="contact-detail-value"><a class="js-email" data-user="info" data-domain="johnsenfamilyantiques.com">info (at) johnsenfamilyantiques (dot) com</a></div>
               </div>
             </div>
             <div class="contact-detail reveal">
@@ -2205,71 +2274,72 @@ footer {
             </form>
             <div id="contact-success" class="form-success">
               <div style="font-size:2rem;margin-bottom:8px">✅</div>
-              <strong style="color:var(--ember);display:block;margin-bottom:6px">Message Sent!</strong>
-              <span style="color:#d8d0c4;font-size:.88rem">Thank you for reaching out. We'll reply within one business day.</span>
+              <strong style="color:var(--accent-text);display:block;margin-bottom:6px">Message Sent!</strong>
+              <span style="color:var(--silver);font-size:.88rem">Thank you for reaching out. We'll reply within one business day.</span>
             </div>
           </div>
         </div>
       </div>
     </section>
   </div><!-- /page-contact -->
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer role="contentinfo">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="nav-logo">Johnsen Family<br /><span style="color:var(--ember)">Antiques</span></div>
+          <div class="nav-logo">Johnsen Family<br /><span style="color:var(--accent-text)">Antiques</span></div>
           <p>Antique blacksmithing and tinsmithing tools, sourced from estates and forges across America.</p>
         </div>
         <div class="footer-col">
-          <h5>Shop</h5>
+          <h2 class="footer-heading">Shop</h2>
           <ul>
-            <li><a href="#" data-nav="shop">All Tools</a></li>
-            <li><a href="#" data-nav="shop">Blacksmithing</a></li>
-            <li><a href="#" data-nav="shop">Tinsmithing</a></li>
-            <li><a href="#" data-nav="sold">Sold Gallery</a></li>
+            <li><a href="#shop" data-nav="shop">All Tools</a></li>
+            <li><a href="#shop" data-nav="shop">Blacksmithing</a></li>
+            <li><a href="#shop" data-nav="shop">Tinsmithing</a></li>
+            <li><a href="#sold" data-nav="sold">Sold Gallery</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h5>Info</h5>
+          <h2 class="footer-heading">Info</h2>
           <ul>
-            <li><a href="#" data-nav="about">About Us</a></li>
-            <li><a href="#" data-nav="about">Shipping Policy</a></li>
-            <li><a href="#" data-nav="about">Condition Grades</a></li>
-            <li><a href="#" data-nav="contact">Contact</a></li>
+            <li><a href="#about" data-nav="about">About Us</a></li>
+            <li><a href="#about" data-nav="about">Shipping Policy</a></li>
+            <li><a href="#about" data-nav="about">Condition Grades</a></li>
+            <li><a href="#contact" data-nav="contact">Contact</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h5>Contact</h5>
+          <h2 class="footer-heading">Contact</h2>
           <ul>
-            <li><a href="/cdn-cgi/l/email-protection#9af3f4fcf5daf0f5f2f4e9fff4fcfbf7f3f6e3fbf4eef3ebefffe9b4f9f5f7"><span class="__cf_email__" data-cfemail="0e676068614e646166607d6b60686f636762776f607a677f7b6b7d206d6163">[email&#160;protected]</span></a></li>
-            <li><a href="#" data-nav="contact">Send a Message</a></li>
+            <li><a class="js-email" data-user="info" data-domain="johnsenfamilyantiques.com">info (at) johnsenfamilyantiques (dot) com</a></li>
+            <li><a href="#contact" data-nav="contact">Send a Message</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p style="color:#a89080">© 2025 Johnsen Family Antiques. All rights reserved.</p>
-        <p style="color:#a89080">US Shipping Only · Invoice-based Purchasing</p>
+        <p style="color:var(--ash)">© 2025 Johnsen Family Antiques. All rights reserved.</p>
+        <p style="color:var(--ash)">US Shipping Only · Invoice-based Purchasing</p>
       </div>
     </div>
   </footer>
 
   <!-- ===== PRODUCT MODAL ===== -->
-  <div id="product-modal" class="modal-overlay" role="dialog" aria-modal="true"></div>
+  <div id="product-modal" class="modal-overlay"></div>
 
   <!-- ===== TOAST ===== -->
   <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
 
   <!-- ===== ADMIN PANEL ===== -->
-  <div id="admin-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:5000;overflow-y:auto;padding:40px 20px">
+  <div id="admin-overlay" role="dialog" aria-modal="true" aria-label="Admin: add or edit a listing" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:5000;overflow-y:auto;padding:40px 20px">
     <div style="max-width:700px;margin:0 auto;background:var(--iron);border:1px solid var(--steel);border-radius:var(--radius-lg);padding:36px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px">
         <h2 style="font-family:var(--font-display);color:var(--cream)">Admin — Add / Edit Listing</h2>
-        <button onclick="document.getElementById('admin-overlay').style.display='none'" style="background:var(--steel);border:none;color:#d8d0c4;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem">✕</button>
+        <button type="button" aria-label="Close admin panel" onclick="document.getElementById('admin-overlay').style.display='none'" style="background:var(--steel);border:none;color:var(--silver);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem">✕</button>
       </div>
-      <p style="font-size:.85rem;color:#a89888;margin-bottom:24px;line-height:1.6">
-        Fill in the fields below. Click <strong style="color:var(--ember)">Export JSON</strong> to download the updated products file, then replace <code style="background:var(--steel);padding:2px 6px;border-radius:3px;color:var(--mist)">data/products.json</code> in your project folder.
+      <p style="font-size:.85rem;color:var(--ash);margin-bottom:24px;line-height:1.6">
+        Fill in the fields below. Click <strong style="color:var(--accent-text)">Export JSON</strong> to download the updated products file, then replace <code style="background:var(--steel);padding:2px 6px;border-radius:3px;color:var(--mist)">data/products.json</code> in your project folder.
       </p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="admin-form">
         <!-- fields injected by JS -->
@@ -2285,7 +2355,7 @@ footer {
     </div>
   </div>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
 /* =============================================
    OLD SCHOOL BLACKSMITHERS — Main JS
    ============================================= */
@@ -2547,12 +2617,20 @@ function initNav() {
   }, { passive: true });
 
   toggle?.addEventListener('click', () => {
-    links.classList.toggle('mobile-open');
+    const open = links.classList.toggle('mobile-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && links.classList.contains('mobile-open')) {
+      links.classList.remove('mobile-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+      toggle?.focus();
+    }
   });
 
   // Close mobile menu on link click
   $$('.nav-link').forEach(a => {
-    a.addEventListener('click', () => links.classList.remove('mobile-open'));
+    a.addEventListener('click', () => { links.classList.remove('mobile-open'); toggle?.setAttribute('aria-expanded', 'false'); });
   });
 
   // Active link based on current page
@@ -2584,9 +2662,9 @@ function buildProductCard(p) {
     : '';
 
   return `
-    <div class="product-card${p.sold ? ' sold' : ''}" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${p.title}">
+    <div class="product-card${p.sold ? ' sold' : ''}" data-id="${p.id}">
       <div class="product-img-wrap">
-        <div class="product-img-placeholder">${emoji}</div>
+        <div class="product-img-placeholder" aria-hidden="true">${emoji}</div>
         ${badge}${freightBadge}
       </div>
       <div class="product-body">
@@ -2594,13 +2672,13 @@ function buildProductCard(p) {
           <span class="product-craft">${p.craft}</span>
           <span class="product-condition">${p.condition}</span>
         </div>
-        <div class="product-title">${p.title}</div>
+        <h3 class="product-title">${p.title}</h3>
         <div class="product-maker">${p.maker}</div>
         <div class="product-era">${p.era} · ${p.origin}</div>
         <div class="product-footer">
           <span class="product-price${p.sold ? ' sold-price' : ''}">${fmt(p.price)}</span>
-          <button class="product-cta" ${p.sold ? 'disabled' : ''} data-id="${p.id}">
-            ${p.sold ? 'Sold' : 'Inquire'}
+          <button class="product-cta" data-id="${p.id}" aria-label="${p.sold ? 'Details: ' + p.title + ' (sold)' : 'Inquire about ' + p.title}">
+            ${p.sold ? 'Details' : 'Inquire'}
           </button>
         </div>
       </div>
@@ -2611,8 +2689,17 @@ function buildProductCard(p) {
 // ===== MODAL =====
 let activeProduct = null;
 let inquiryOpen = false;
+let lastFocus = null;
+let modalKeyHandler = null;
+
+function setBackgroundInert(on) {
+  ['main-content', 'nav'].forEach(id => { const el = document.getElementById(id); if (el) el.inert = on; });
+  const f = document.querySelector('footer'); if (f) f.inert = on;
+  const s = document.querySelector('.skip-link'); if (s) s.inert = on;
+}
 
 function openModal(product) {
+  lastFocus = document.activeElement;
   activeProduct = product;
   inquiryOpen = false;
 
@@ -2620,7 +2707,7 @@ function openModal(product) {
   const emoji = TOOL_EMOJIS[product.toolType] || '🔧';
 
   overlay.innerHTML = `
-    <div class="modal" role="dialog" aria-modal="true" aria-label="${product.title}">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-header">
         <div>
           <div class="modal-craft label">${product.craft} · ${TOOL_TYPE_LABELS[product.toolType] || product.toolType}</div>
@@ -2630,13 +2717,13 @@ function openModal(product) {
       <div class="modal-body">
         <div class="modal-images">
           <div class="modal-img-main">
-            <span style="font-size:4rem">${emoji}</span>
+            <span style="font-size:4rem" aria-hidden="true">${emoji}</span>
           </div>
         </div>
         <div class="modal-info">
-          <div class="modal-title">${product.title}</div>
+          <h2 class="modal-title" id="modal-title">${product.title}</h2>
           <div class="modal-maker">${product.maker} · ${product.era}</div>
-          <div class="modal-price">${product.sold ? '<span style="text-decoration:line-through;color:#a89888">'+fmt(product.price)+'</span> <span style="font-size:1rem;color:#a89888">SOLD</span>' : fmt(product.price)}</div>
+          <div class="modal-price">${product.sold ? '<span style="text-decoration:line-through;color:var(--ash)">'+fmt(product.price)+'</span> <span style="font-size:1rem;color:var(--ash)">SOLD</span>' : fmt(product.price)}</div>
 
           <div class="condition-scale">
             <div class="condition-scale-label">Condition</div>
@@ -2689,28 +2776,28 @@ function openModal(product) {
         </div>
       </div>
       <div class="inquiry-section" id="inquiry-form-section">
-        <h4>Inquire About This Item</h4>
-        <p style="font-size:.85rem;color:#a89888;margin-bottom:20px">
+        <h3>Inquire About This Item</h3>
+        <p style="font-size:.85rem;color:var(--ash);margin-bottom:20px">
           Fill out the form below and we'll email you an invoice with shipping details.
         </p>
         <div class="form-row">
           <div class="form-group">
             <label for="inq-name">Full Name *</label>
-            <input id="inq-name" type="text" placeholder="Your name" required />
+            <input id="inq-name" type="text" placeholder="Your name" autocomplete="name" required />
           </div>
           <div class="form-group">
             <label for="inq-email">Email Address *</label>
-            <input id="inq-email" type="email" placeholder="you@email.com" required />
+            <input id="inq-email" type="email" placeholder="you@email.com" autocomplete="email" required />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label for="inq-phone">Phone (optional)</label>
-            <input id="inq-phone" type="tel" placeholder="(555) 000-0000" />
+            <input id="inq-phone" type="tel" placeholder="(555) 000-0000" autocomplete="tel" />
           </div>
           <div class="form-group">
             <label for="inq-state">Shipping State *</label>
-            <select id="inq-state" required>
+            <select id="inq-state" autocomplete="address-level1" required>
               <option value="">Select state…</option>
               ${US_STATES.map(s => `<option value="${s}">${s}</option>`).join('')}
             </select>
@@ -2733,6 +2820,8 @@ function openModal(product) {
 
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
+  setBackgroundInert(true);
+  document.getElementById('modal-close-btn').focus();
 
   // Close
   document.getElementById('modal-close-btn').addEventListener('click', closeModal);
@@ -2743,7 +2832,7 @@ function openModal(product) {
     const sec = document.getElementById('inquiry-form-section');
     inquiryOpen = !inquiryOpen;
     sec.classList.toggle('open', inquiryOpen);
-    if (inquiryOpen) sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (inquiryOpen) sec.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
   });
 
   // Contact redirect
@@ -2755,9 +2844,19 @@ function openModal(product) {
   // Inquiry submit
   document.getElementById('inquiry-submit-btn')?.addEventListener('click', handleInquirySubmit);
 
-  // ESC key
-  const escHandler = e => { if (e.key === 'Escape') { closeModal(); document.removeEventListener('keydown', escHandler); } };
-  document.addEventListener('keydown', escHandler);
+  // Escape closes; Tab stays inside the dialog
+  if (modalKeyHandler) document.removeEventListener('keydown', modalKeyHandler);
+  modalKeyHandler = e => {
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...overlay.querySelectorAll('button:not([disabled]), input, select, textarea, a[href]')]
+      .filter(el => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+  document.addEventListener('keydown', modalKeyHandler);
 }
 
 function closeModal() {
@@ -2765,6 +2864,11 @@ function closeModal() {
   overlay.classList.remove('open');
   document.body.style.overflow = '';
   activeProduct = null;
+  setBackgroundInert(false);
+  if (modalKeyHandler) { document.removeEventListener('keydown', modalKeyHandler); modalKeyHandler = null; }
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  lastFocus = null;
+  setTimeout(() => { if (!overlay.classList.contains('open')) overlay.innerHTML = ''; }, 350);
 }
 
 function handleInquirySubmit() {
@@ -2772,13 +2876,19 @@ function handleInquirySubmit() {
   const email = document.getElementById('inq-email').value.trim();
   const state = document.getElementById('inq-state').value;
 
-  if (!name || !email || !state) {
+  const need = [['inq-name', name], ['inq-email', email], ['inq-state', state]];
+  need.forEach(([id, v]) => document.getElementById(id).setAttribute('aria-invalid', String(!v)));
+  const missing = need.find(([, v]) => !v);
+  if (missing) {
     showToast('Please fill in all required fields.');
+    document.getElementById(missing[0]).focus();
     return;
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('inq-email').setAttribute('aria-invalid', 'true');
     showToast('Please enter a valid email address.');
+    document.getElementById('inq-email').focus();
     return;
   }
 
@@ -2786,8 +2896,8 @@ function handleInquirySubmit() {
   // For now we simulate success
   const successEl = document.getElementById('inquiry-success');
   successEl.innerHTML = `
-    <strong style="color:var(--ember)">✓ Inquiry Received!</strong><br>
-    <span style="color:#d8d0c4;font-size:.85rem">
+    <strong style="color:var(--accent-text)">✓ Inquiry Received!</strong><br>
+    <span style="color:var(--silver);font-size:.85rem">
       Thank you, ${name}! We'll send an invoice to <strong>${email}</strong> within 1–2 business days.
       The item will be held for 48 hours pending payment.
     </span>
@@ -2836,7 +2946,7 @@ function renderShop() {
 
   container.innerHTML = items.length
     ? items.map(buildProductCard).join('')
-    : `<div style="grid-column:1/-1;text-align:center;padding:64px 0;color:#a89888">
+    : `<div style="grid-column:1/-1;text-align:center;padding:64px 0;color:var(--ash)">
         <div style="font-size:2rem;margin-bottom:12px">🔍</div>
         <div style="font-family:var(--font-ui);font-size:.9rem;letter-spacing:.1em;text-transform:uppercase">No items match your filters</div>
       </div>`;
@@ -2848,7 +2958,6 @@ function renderShop() {
       if (p) openModal(p);
     };
     card.addEventListener('click', handler);
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') handler(); });
   });
 
   // Bind button events (stop propagation so card click doesn't also fire)
@@ -2876,9 +2985,9 @@ function updateToolTypePills() {
   )];
 
   pillContainer.innerHTML = `
-    <button class="pill${shopState.toolType === 'all' ? ' active' : ''}" data-type="all">All Types</button>
+    <button class="pill${shopState.toolType === 'all' ? ' active' : ''}" aria-pressed="${shopState.toolType === 'all'}" data-type="all">All Types</button>
     ${relevantTypes.map(t => `
-      <button class="pill${shopState.toolType === t ? ' active' : ''}" data-type="${t}">
+      <button class="pill${shopState.toolType === t ? ' active' : ''}" aria-pressed="${shopState.toolType === t}" data-type="${t}">
         ${TOOL_TYPE_LABELS[t] || t}
       </button>
     `).join('')}
@@ -2888,17 +2997,21 @@ function updateToolTypePills() {
     pill.addEventListener('click', () => {
       shopState.toolType = pill.dataset.type;
       renderShop();
+      pillContainer.querySelector(`[data-type="${pill.dataset.type}"]`)?.focus();   // keep keyboard position
     });
   });
 }
 
+let shopControlsBound = false;
 function initShopControls() {
+  if (shopControlsBound) { renderShop(); return; }
+  shopControlsBound = true;
   // Craft tabs
   $$('.craft-tab').forEach(tab => {
     tab.addEventListener('click', () => {
       shopState.craft = tab.dataset.craft;
       shopState.toolType = 'all';
-      $$('.craft-tab').forEach(t => t.classList.toggle('active', t === tab));
+      $$('.craft-tab').forEach(t => { t.classList.toggle('active', t === tab); t.setAttribute('aria-pressed', String(t === tab)); });
       renderShop();
     });
   });
@@ -2963,20 +3076,19 @@ function initSoldGallery() {
 
   const sold = PRODUCTS.filter(p => p.sold);
   grid.innerHTML = sold.map(p => `
-    <div class="sold-thumb" data-id="${p.id}">
-      <div class="sold-placeholder">${TOOL_EMOJIS[p.toolType] || '🔧'}</div>
+    <div class="sold-thumb" data-id="${p.id}" role="button" tabindex="0" aria-label="${p.title} \u2014 sold, view details">
+      <div class="sold-placeholder" aria-hidden="true">${TOOL_EMOJIS[p.toolType] || '🔧'}</div>
       <div class="sold-thumb-info">
         <div class="sold-thumb-title">${p.title}</div>
         <div class="sold-thumb-price">${fmt(p.price)}</div>
       </div>
     </div>
-  `).join('') || `<p style="color:#a89888;grid-column:1/-1">No sold items yet.</p>`;
+  `).join('') || `<p style="color:var(--ash);grid-column:1/-1">No sold items yet.</p>`;
 
   $$('.sold-thumb', grid).forEach(thumb => {
-    thumb.addEventListener('click', () => {
-      const p = PRODUCTS.find(p => p.id === thumb.dataset.id);
-      if (p) openModal(p);
-    });
+    const open = () => { const p = PRODUCTS.find(p => p.id === thumb.dataset.id); if (p) openModal(p); };
+    thumb.addEventListener('click', open);
+    thumb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
 }
 
@@ -2991,7 +3103,10 @@ function initContactForm() {
     const email = document.getElementById('c-email')?.value.trim();
     const msg = document.getElementById('c-message')?.value.trim();
 
-    if (!name || !email || !msg) { showToast('Please fill in all required fields.'); return; }
+    const need = [['c-name', name], ['c-email', email], ['c-message', msg]];
+    need.forEach(([id, v]) => document.getElementById(id)?.setAttribute('aria-invalid', String(!v)));
+    const missing = need.find(([, v]) => !v);
+    if (missing) { showToast('Please fill in all required fields.'); document.getElementById(missing[0])?.focus(); return; }
 
     // Simulate form submission
     document.getElementById('contact-success').classList.add('show');
@@ -3001,20 +3116,36 @@ function initContactForm() {
 }
 
 // ===== NAVIGATION (SPA-style) =====
-function navigateTo(page) {
-  $$('.page').forEach(p => p.classList.remove('active'));
-  const target = document.getElementById(`page-${page}`);
-  if (target) {
-    target.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.body.dataset.page = page;
-    $$('.nav-link').forEach(a => a.classList.toggle('active', a.dataset.page === page));
-    history.pushState({ page }, '', page === 'home' ? '/' : `#${page}`);
+const PAGE_TITLES = {
+  home: 'Johnsen Family Antiques \u2014 Antique Trade Tools',
+  shop: 'Shop All Tools \u2014 Johnsen Family Antiques',
+  sold: 'Sold Gallery \u2014 Johnsen Family Antiques',
+  about: 'About Us \u2014 Johnsen Family Antiques',
+  contact: 'Contact Us \u2014 Johnsen Family Antiques'
+};
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Init page-specific code
-    if (page === 'shop') initShopControls();
-    if (page === 'sold') initSoldGallery();
+function navigateTo(page, opts = {}) {
+  const target = document.getElementById(`page-${page}`);
+  if (!target) return;
+  $$('.page').forEach(p => p.classList.remove('active'));
+  target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  document.body.dataset.page = page;
+  document.title = PAGE_TITLES[page] || document.title;
+  $$('.nav-link').forEach(a => {
+    const on = a.dataset.page === page;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  if (!opts.fromHistory) {
+    // pushState can be refused on file:// pages - the site still works without it
+    try { history.pushState({ page }, '', page === 'home' ? location.pathname + location.search : `#${page}`); } catch (err) { /* ignore */ }
   }
+  if (page === 'shop') initShopControls();
+  if (page === 'sold') initSoldGallery();
+  // let screen-reader and keyboard users know the view changed
+  if (!opts.silent) document.getElementById('main-content')?.focus({ preventScroll: true });
 }
 
 function initNavigation() {
@@ -3023,6 +3154,11 @@ function initNavigation() {
       e.preventDefault();
       navigateTo(el.dataset.nav);
     });
+    if (!['A', 'BUTTON'].includes(el.tagName)) {   // custom controls need Enter/Space too
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigateTo(el.dataset.nav); }
+      });
+    }
   });
 }
 
@@ -3038,13 +3174,40 @@ const US_STATES = [
   'Virginia','Washington','West Virginia','Wisconsin','Wyoming'
 ];
 
+// ===== EMAIL (assembled in script so crawlers / proxies cannot rewrite it) =====
+function initEmailLinks() {
+  $$('.js-email').forEach(a => {
+    const addr = a.dataset.user + '\u0040' + a.dataset.domain;
+    a.href = 'mailto:' + addr;
+    a.textContent = addr;
+  });
+}
+
+// ===== PAUSE / PLAY HERO ANIMATION (WCAG 2.2.2) =====
+function initMotionToggle() {
+  const btn = document.getElementById('motion-toggle');
+  let paused = false;
+  try { paused = localStorage.getItem('jfa-motion') === 'paused'; } catch (err) { /* storage blocked */ }
+  const apply = () => {
+    document.body.classList.toggle('motion-paused', paused);
+    if (btn) btn.textContent = paused ? 'Play animation' : 'Pause animation';
+  };
+  apply();
+  btn?.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('jfa-motion', paused ? 'paused' : 'playing'); } catch (err) { /* storage blocked */ }
+    apply();
+  });
+}
+
 // ===== INIT =====
 
   // ===== THEME TOGGLE =====
   function initThemeToggle() {
     const btn = document.getElementById('theme-toggle');
     const icon = document.getElementById('theme-icon');
-    const saved = localStorage.getItem('jfa-theme') || 'dark';
+    let saved = 'dark';
+    try { saved = localStorage.getItem('jfa-theme') || 'dark'; } catch (err) { /* storage blocked */ }
 
     function applyTheme(mode) {
       if (mode === 'light') {
@@ -3056,7 +3219,8 @@ const US_STATES = [
         icon.innerHTML = '&#9728;'; // sun — click to go light
         btn.title = 'Switch to light mode';
       }
-      localStorage.setItem('jfa-theme', mode);
+      btn.setAttribute('aria-pressed', String(mode === 'light'));
+      try { localStorage.setItem('jfa-theme', mode); } catch (err) { /* storage blocked */ }
     }
 
     applyTheme(saved);
@@ -3069,6 +3233,8 @@ const US_STATES = [
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
+  initEmailLinks();
+  initMotionToggle();
   initNav();
   initReveal();
   initNavigation();
@@ -3076,16 +3242,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
 
   // Handle hash routing on load
-  const hash = window.location.hash.replace('#', '');
-  if (hash && ['shop', 'about', 'sold', 'contact'].includes(hash)) {
-    navigateTo(hash);
-  } else {
-    navigateTo('home');
-  }
+  const PAGES_OK = ['home', 'shop', 'about', 'sold', 'contact'];
+  const pageFromHash = () => {
+    const h = window.location.hash.replace('#', '');
+    return PAGES_OK.includes(h) ? h : 'home';
+  };
+  navigateTo(pageFromHash(), { fromHistory: true, silent: true });
+  try { history.replaceState({ page: pageFromHash() }, ''); } catch (err) { /* file:// */ }
 
-  // Handle browser back/forward
+  // Back/forward buttons and manual #hash edits
   window.addEventListener('popstate', e => {
-    if (e.state?.page) navigateTo(e.state.page);
+    navigateTo(e.state?.page || pageFromHash(), { fromHistory: true });
   });
 });
 
@@ -3115,12 +3282,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const form = document.getElementById('admin-form');
       form.innerHTML = ADMIN_FIELDS.map(f => `
         <div class="form-group${f.full ? ' full' : ''}" style="${f.full ? 'grid-column:1/-1' : ''}">
-          <label for="${f.id}" style="font-family:var(--font-ui);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a89888;margin-bottom:4px;display:block">${f.label}</label>
+          <label for="${f.id}" style="font-family:var(--font-ui);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ash);margin-bottom:4px;display:block">${f.label}</label>
           ${f.type === 'select'
-            ? `<select id="${f.id}" style="background:var(--steel);border:1px solid var(--slag);color:var(--mist);padding:10px 14px;border-radius:4px;width:100%;font-family:var(--font-body)">${f.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select>`
+            ? `<select id="${f.id}" style="background:var(--steel);border:1px solid var(--field-border);color:var(--mist);padding:10px 14px;border-radius:4px;width:100%;font-family:var(--font-body)">${f.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select>`
             : f.type === 'textarea'
-            ? `<textarea id="${f.id}" rows="3" style="background:var(--steel);border:1px solid var(--slag);color:var(--mist);padding:10px 14px;border-radius:4px;width:100%;font-family:var(--font-body);resize:vertical"></textarea>`
-            : `<input type="${f.type}" id="${f.id}" style="background:var(--steel);border:1px solid var(--slag);color:var(--mist);padding:10px 14px;border-radius:4px;width:100%;font-family:var(--font-body)" />`
+            ? `<textarea id="${f.id}" rows="3" style="background:var(--steel);border:1px solid var(--field-border);color:var(--mist);padding:10px 14px;border-radius:4px;width:100%;font-family:var(--font-body);resize:vertical"></textarea>`
+            : `<input type="${f.type}" id="${f.id}" style="background:var(--steel);border:1px solid var(--field-border);color:var(--mist);padding:10px 14px;border-radius:4px;width:100%;font-family:var(--font-body)" />`
           }
         </div>
       `).join('');
@@ -3168,3 +3335,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Secret admin access: Ctrl+Shift+A
   
+    let adminOpener = null;
+    function openAdmin() {
+      const overlay = document.getElementById('admin-overlay');
+      adminOpener = document.activeElement;
+      overlay.style.display = 'block';
+      buildAdminForm();
+      document.getElementById('a-title')?.focus();
+    }
+    function closeAdmin() {
+      document.getElementById('admin-overlay').style.display = 'none';
+      if (adminOpener && document.contains(adminOpener)) adminOpener.focus();
+    }
+    document.addEventListener('keydown', e => {
+      const overlay = document.getElementById('admin-overlay');
+      const isOpen = overlay.style.display !== 'none';
+      if (e.ctrlKey && e.shiftKey && e.key === 'A') { isOpen ? closeAdmin() : openAdmin(); }
+      else if (e.key === 'Escape' && isOpen) { closeAdmin(); }
+    });
+  </script>
+</body>
+</html>
