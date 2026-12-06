@@ -31,4 +31,4 @@ and any decisions to NOTES.md.**
 
 ## Commands
     node build.mjs        # Node 18+; rebuilds every page
-    # Preview: open index.html in a browser, or run a static server in this folder.
+    node .claude/serve.mjs   # local preview at http://localhost:8080 (file is not in git)

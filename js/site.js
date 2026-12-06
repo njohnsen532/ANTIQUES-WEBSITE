@@ -74,6 +74,118 @@
     apply();
   }
 
+  /* ----- home hero: swing the hammer up around the end of its handle and let it drop ----- */
+  var hammer = $('.hero-art .hammer');
+  if (hammer) {
+    var svg = hammer.ownerSVGElement, anvil = $('.anvil-group', svg), sparks = $('.sparks', svg);
+    var sparkEls = $$('.spark', svg);
+    // The grip end stays put (CSS transform-origin 488px 131px); the angle is in degrees,
+    // 0 = head resting on the anvil, bigger = head raised.
+    var PX = 488, PY = 131, MAX = 85, LIFT = 50;
+    var GRAV = 900, BOUNCE = 0.3, ARM = 145; // ARM: grip to head, in SVG units, for impact speed
+    var a = 0, w = 0; // angle and angular speed (deg/s)
+    var held = false, moved = false, mode = null, liftFrom = 0, liftT = 0, raf = 0, active = false;
+    var grabA, grabP, lastT = 0;
+
+    // The art is decorative until this script runs; now the hammer becomes a button.
+    svg.removeAttribute('aria-hidden'); svg.removeAttribute('role');
+    anvil.setAttribute('aria-hidden', 'true'); sparks.setAttribute('aria-hidden', 'true');
+    hammer.setAttribute('tabindex', '0');
+    hammer.setAttribute('role', 'button');
+    hammer.setAttribute('aria-label', 'Swing the hammer down on the anvil');
+    hammer.classList.add('is-grabbable');
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function pointerAngle(e) {
+      var p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      return Math.atan2(p.y - PY, p.x - PX) * 180 / Math.PI;
+    }
+    function wrap(d) { return ((d + 540) % 360) - 180; }
+    function render() { hammer.style.transform = 'rotate(' + a + 'deg)'; }
+    function activate() {
+      if (active) return;
+      active = true;
+      hammer.style.animation = 'none'; anvil.style.animation = 'none'; // stop the intro swing
+    }
+
+    function impact(v) {
+      var s = Math.min(1, v / 1000);
+      anvil.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + (1 + 5 * s) + 'px)', offset: 0.25 }, { transform: 'translateY(0)' }],
+        { duration: 220, easing: 'ease-out' });
+      if (v < 300) return;
+      var k = 0.45 + 0.75 * s;
+      sparkEls.forEach(function (el, i) {
+        var cs = getComputedStyle(el);
+        var dx = parseFloat(cs.getPropertyValue('--dx')) * k, dy = parseFloat(cs.getPropertyValue('--dy')) * k;
+        el.animate([{ opacity: 1, transform: 'translate(0,0)' }, { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px)' }],
+          { duration: 600 + i * 50, easing: 'ease-out' });
+      });
+    }
+
+    function step(t) {
+      var dt = Math.min(0.032, (t - lastT) / 1000 || 0.016);
+      lastT = t;
+      if (mode === 'lift') {
+        liftT = Math.min(1, liftT + dt / 0.25);
+        a = liftFrom + (LIFT - liftFrom) * (1 - Math.pow(1 - liftT, 3));
+        if (liftT >= 1) { mode = 'fall'; w = 0; }
+      } else if (mode === 'fall') {
+        w -= GRAV * Math.cos(a * Math.PI / 180) * dt; // gravity pulls hardest when the handle is level
+        a += w * dt;
+        if (a > MAX) { a = MAX; w = Math.min(w, 0); }
+        if (a <= 0) {
+          a = 0;
+          var v = -w * Math.PI / 180 * ARM;
+          impact(v);
+          if (v * BOUNCE > 90) w = -w * BOUNCE;
+          else { w = 0; mode = null; }
+        }
+      }
+      render();
+      raf = mode ? requestAnimationFrame(step) : 0;
+    }
+    function run(m) {
+      mode = m;
+      if (reduceMotion) { a = 0; w = 0; mode = null; render(); return; }
+      if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(step); }
+    }
+    function liftAndDrop() { activate(); liftFrom = a; liftT = 0; run('lift'); }
+
+    hammer.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      activate();
+      if (raf) { cancelAnimationFrame(raf); raf = 0; mode = null; } // catch it mid-swing
+      held = true; moved = false; w = 0;
+      hammer.classList.add('is-held');
+      hammer.setPointerCapture(e.pointerId);
+      grabA = a; grabP = pointerAngle(e); lastT = performance.now();
+    });
+    hammer.addEventListener('pointermove', function (e) {
+      if (!held) return;
+      var d = wrap(pointerAngle(e) - grabP), now = performance.now(), dt = Math.max(1, now - lastT) / 1000;
+      if (Math.abs(d) > 1.5) moved = true;
+      var na = clamp(grabA + d, 0, MAX);
+      w = 0.6 * w + 0.4 * (na - a) / dt;
+      a = na; lastT = now;
+      render();
+    });
+    function release() {
+      if (!held) return;
+      held = false;
+      hammer.classList.remove('is-held');
+      if (!moved) { liftAndDrop(); return; } // a plain click or tap swings it for you
+      if (performance.now() - lastT > 80) w = 0; // held still before letting go
+      w = clamp(w, -900, 600);
+      run('fall');
+    }
+    hammer.addEventListener('pointerup', release);
+    hammer.addEventListener('pointercancel', release);
+    hammer.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!mode) liftAndDrop(); }
+    });
+  }
+
   /* ----- inquiry and contact forms: open the visitor's email app with the message filled in ----- */
   $$('.js-inquiry').forEach(function (form) {
     var status = $('.status', form);
