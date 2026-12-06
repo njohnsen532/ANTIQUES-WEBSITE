@@ -148,14 +148,16 @@ const byNew = [...available].sort((a, b) => (b.newArrival - a.newArrival) || b.a
 
 // ---------- HOME ----------
 function heroArt() {
-  return `<svg viewBox="0 0 520 400" role="presentation" aria-hidden="true" focusable="false">
+  return `<svg id="hero-svg" viewBox="0 0 520 400" role="presentation" aria-hidden="true" focusable="false">
   <g class="anvil-group">
     <path class="anvil-body" fill="currentColor" d="M28 200Q60 186 110 186H400V222H318Q290 234 286 272V298H336V342H150V298H198V272Q194 234 150 222H110Q64 222 28 200Z"/>
     <rect x="110" y="186" width="290" height="8" fill="#b4492a"/>
   </g>
-  <g class="hammer">
+  <g class="hammer intro" id="hammer">
+    <path class="hammer-hit" d="M484 88 352 160"/>
+    <path class="hammer-rod" d="M484 88 352 160"/>
     <rect class="hammer-head" x="292" y="138" width="96" height="48" rx="4"/>
-    <path class="hammer-handle" d="M388 148 478 80 490 94 394 172Z"/>
+    <rect class="hammer-shine" x="292" y="138" width="96" height="7" rx="3"/>
   </g>
   <g>
     <circle class="spark" cx="336" cy="184" r="4"/><circle class="spark" cx="332" cy="184" r="3"/><circle class="spark" cx="340" cy="184" r="4"/>
@@ -179,7 +181,12 @@ const home = page({
         <a class="btn btn-quiet" href="contact/index.html#how-buying-works">How buying works</a>
       </div>
     </div>
-    <div class="hero-art">${heroArt()}</div>
+    <div class="hero-art">${heroArt()}
+      <div class="hammer-tools" id="hammer-tools" hidden>
+        <p class="small" id="hammer-hint">Drag the hammer up, then let go.</p>
+        <button class="btn btn-quiet" type="button" id="strike-btn">Strike the anvil</button>
+      </div>
+    </div>
   </div>
 </section>
 

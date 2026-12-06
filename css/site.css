@@ -109,10 +109,18 @@ p{margin:0 0 1em;max-width:62ch}
 .hero-art svg{width:100%;height:auto;display:block;overflow:visible}
 .anvil-body{color:var(--text);opacity:.92}
 .hammer-head{fill:var(--quench)}
-.hammer-handle{fill:#8a5a36}
+.hammer-rod{fill:none;stroke:#8a5a36;stroke-width:14;stroke-linecap:round}
+.hammer-hit{fill:none;stroke:transparent;stroke-width:46;stroke-linecap:round}
+.hammer-shine{fill:#fff;opacity:.28}
+.hammer{cursor:grab;touch-action:none}
+.hammer.dragging{cursor:grabbing}
+.hammer:hover .hammer-head{filter:brightness(1.12)}
+.hammer-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:.75rem}
+.hammer-tools p{margin:0}
+.hammer-tools .btn{min-height:2.75rem}
 .spark{fill:#f2b880;opacity:0}
 .stamp{animation:stamp-in 1.6s both}
-.hammer{transform-box:view-box;transform-origin:484px 88px;animation:swing 1.6s cubic-bezier(.5,0,.8,.4) both}
+.hammer.intro{transform-box:view-box;transform-origin:484px 88px;animation:swing 1.6s cubic-bezier(.5,0,.8,.4) both}
 .anvil-group{animation:jolt 1.6s both}
 .spark{animation:spark 1.1s .95s ease-out both}
 .spark:nth-of-type(2){--dx:-46px;--dy:-58px}
