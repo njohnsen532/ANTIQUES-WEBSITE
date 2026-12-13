@@ -3,7 +3,8 @@
 Append what changed, results, and decisions after each work session (newest at the bottom).
 
 ## 2026-12-05: Local setup
-- Cloned njohnsen532/ANTIQUES-WEBSITE to `Documents\antiques_website`, next to `nba_props`.
+- Cloned njohnsen532/ANTIQUES-WEBSITE to `Documents\antiques-website` (first named
+  `antiques_website`; renamed 2026-12-13), next to `nba_props`.
 - Added CLAUDE.md and this file so Claude Code sessions here keep the project's context.
 - Latest site commit at setup: 955352c "Rebuild as multi-page 'Stock Book' site".
 - Node.js was not installed on this PC at setup; it's needed to run `node build.mjs`.
@@ -19,3 +20,7 @@ Append what changed, results, and decisions after each work session (newest at t
   swings it for you (WCAG 2.5.7 single-pointer alternative). The SVG stays aria-hidden until the script
   turns the hammer into a labelled button. Reduced motion: it snaps back with no bounce or sparks.
 - Local preview: `.claude/serve.mjs` + `.claude/launch.json` (kept out of git via .git/info/exclude).
+
+## 2026-12-13: Local folder renamed
+- Renamed the local project folder from `Documents\antiques_website` to `Documents\antiques-website`
+  to match the repo name. No site files referenced the folder name, so nothing else changed.
